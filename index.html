@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <title>CHarly Digital | Lealtad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CHarly Digital inicio">
+      <span class="brand-mark">C</span><span>VULCANIZADORA <b>CHARLY</b><small>DIGITAL LOYALTY</small></span>
+    </a>
+    <div class="top-actions"><span id="connection" class="connection"><i></i> Sin configurar</span><button id="logoutBtn" class="btn btn-quiet hidden">Salir</button></div>
+  </header>
+
+  <main>
+    <section id="setupNotice" class="panel setup-notice">
+      <div class="eyebrow">CONFIGURACIÓN INICIAL</div>
+      <h1>Tu programa de lealtad comienza aquí.</h1>
+      <p>Conecta el proyecto a tu base de datos Supabase para habilitar registros, tarjetas personales y administración.</p>
+      <p class="muted small">Abre <code>config.js</code> y agrega la URL y la clave pública (anon/publishable) de tu proyecto. Nunca pegues aquí la clave service_role.</p>
+    </section>
+
+    <section id="authView" class="auth-layout hidden">
+      <div class="hero-copy">
+        <div class="eyebrow">MÁS QUE UN SERVICIO · UNA EXPERIENCIA</div>
+        <h1>Tu confianza<br><span>tiene recompensa.</span></h1>
+        <p>Registra tus servicios en Vulcanizadora Charly y acumula sellos para desbloquear premios de nuestros negocios aliados.</p>
+        <div class="hero-points"><span>01 / Una visita válida = un sello</span><span>02 / Cuatro sellos = recompensa</span><span>03 / Tu tarjeta siempre contigo</span></div>
+      </div>
+      <div class="panel auth-card">
+        <div class="tabs"><button class="tab active" data-tab="login">Entrar</button><button class="tab" data-tab="register">Crear cuenta</button></div>
+        <form id="loginForm" class="form">
+          <label>Correo electrónico<input name="email" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+          <label>Contraseña<input name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Tu contraseña"></label>
+          <button class="btn btn-primary" type="submit">Entrar a mi tarjeta <span>↗</span></button>
+        </form>
+        <form id="registerForm" class="form hidden">
+          <label>Nombre completo<input name="name" required maxlength="80" placeholder="¿Cómo te llamas?"></label>
+          <label>Celular / WhatsApp<input name="phone" type="tel" required maxlength="20" placeholder="10 dígitos"></label>
+          <label>Correo electrónico<input name="email" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+          <label>Contraseña<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Mínimo 8 caracteres"></label>
+          <label class="consent"><input name="consent" type="checkbox" required><span>Acepto recibir mensajes relacionados con mi tarjeta y recompensas de Charly por WhatsApp. Puedo dejar de recibirlos cuando lo solicite.</span></label>
+          <button class="btn btn-primary" type="submit">Crear mi tarjeta <span>↗</span></button>
+        </form>
+        <p id="authMessage" class="message" role="status"></p>
+        <p class="tiny muted">Tus datos se utilizan para administrar tu tarjeta y tus recompensas. Consulta el aviso de privacidad de Vulcanizadora Charly antes de abrir el registro al público.</p>
+      </div>
+    </section>
+
+    <section id="customerView" class="hidden">
+      <div class="section-heading"><div><div class="eyebrow">MEMBRESÍA DIGITAL</div><h1>Hola, <span id="customerName">cliente</span>.</h1><p class="muted">Esta es tu tarjeta personal de Charly.</p></div><span class="pill">CLIENTE</span></div>
+      <div class="loyalty-card">
+        <div class="card-top"><div><div class="card-kicker">VULCANIZADORA</div><div class="card-title">CHARLY<span>®</span></div></div><div class="card-chip">CH / LOYALTY</div></div>
+        <div class="card-middle"><span>PROGRAMA DE LEALTAD</span><strong id="stampCount">0 <small>/ 4 SELLOS</small></strong></div>
+        <div id="stampGrid" class="stamp-grid"></div>
+        <div class="card-bottom"><span>UNA VISITA VÁLIDA = UN SELLO</span><span id="memberCode">SOCIO CH-000000</span></div>
+      </div>
+      <div class="content-grid">
+        <article class="panel">
+          <div class="eyebrow">TU RECOMPENSA</div><h2 id="rewardTitle">Sigue acumulando</h2>
+          <p id="rewardDescription" class="muted">Al completar cuatro visitas válidas desbloqueas un premio de Drive Back Coffee.</p>
+          <div id="rewardStatus" class="reward-status">3 pasos para desbloquear tu premio</div>
+        </article>
+        <article class="panel"><div class="eyebrow">TU ACTIVIDAD</div><h2>Historial de sellos</h2><div id="customerHistory" class="history"><p class="muted">Todavía no tienes visitas registradas.</p></div></article>
+      </div>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="section-heading"><div><div class="eyebrow">CENTRO DE CONTROL</div><h1>Panel <span>Charly.</span></h1><p class="muted">Administra clientes, visitas y recompensas.</p></div><span class="pill pill-red">ADMINISTRACIÓN</span></div>
+      <div class="stats">
+        <div class="stat panel"><span>CLIENTES</span><strong id="statCustomers">—</strong></div>
+        <div class="stat panel"><span>SELLOS REGISTRADOS</span><strong id="statStamps">—</strong></div>
+        <div class="stat panel"><span>PREMIOS PENDIENTES</span><strong id="statRewards">—</strong></div>
+      </div>
+      <div class="admin-grid">
+        <article class="panel">
+          <div class="eyebrow">DIRECTORIO</div><h2>Buscar cliente</h2>
+          <input id="customerSearch" placeholder="Nombre, correo o celular">
+          <div id="customerList" class="customer-list"><p class="muted">Cargando clientes…</p></div>
+        </article>
+        <article class="panel">
+          <div class="eyebrow">ACCIÓN ADMINISTRATIVA</div><h2>Registrar visita</h2>
+          <div id="selectedCustomer" class="selected-customer">Selecciona un cliente del directorio.</div>
+          <form id="stampForm" class="form">
+            <label>Servicios realizados en esta visita</label>
+            <div class="service-options">
+              <label><input type="checkbox" name="service" value="Rotación de llantas"> Rotación de llantas</label>
+              <label><input type="checkbox" name="service" value="Parche"> Parche</label>
+              <label><input type="checkbox" name="service" value="Inyección"> Inyección</label>
+              <label><input type="checkbox" name="service" value="Cambio de llanta"> Cambio de llanta</label>
+              <label><input type="checkbox" name="service" value="Compra de llanta"> Compra de llanta</label>
+              <label><input type="checkbox" name="service" value="Sellado"> Sellado</label>
+            </div>
+            <p class="tiny muted">Máximo un sello por visita, aunque se realicen varios servicios. El aire no genera sello.</p>
+            <button class="btn btn-primary" type="submit" id="awardBtn" disabled>Registrar visita y otorgar sello</button>
+          </form>
+          <div id="adminMessage" class="message" role="status"></div>
+        </article>
+      </div>
+      <article class="panel rewards-panel"><div class="eyebrow">CONTROL DE RECOMPENSAS</div><h2>Premios por canjear</h2><div id="rewardsList"><p class="muted">Cargando…</p></div></article>
+      <article class="panel qr-panel"><div><div class="eyebrow">ACCESO PÚBLICO</div><h2>QR de registro</h2><p class="muted">Este QR apunta a la dirección pública de tu aplicación. Se activa cuando publiques el sitio.</p><button id="copyUrl" class="btn btn-secondary">Copiar enlace público</button></div><div id="qrcode" class="qr-box"><span class="muted tiny">Publica la aplicación para generar tu QR.</span></div></article>
+    </section>
+  </main>
+
+  <footer><span>CHarly Digital © <span id="year"></span></span><span>VULCANIZADORA CHARLY · CONFIANZA EN CADA SERVICIO</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
